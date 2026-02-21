@@ -1,0 +1,20 @@
+services:
+  # Node.js service (use with: docker compose up nextjs-standalone --build)
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nextjs-container
+    restart: always
+
+  # Nginx service (use with: docker compose up nginx --build)
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-container
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - client
+    restart: unless-stopped
