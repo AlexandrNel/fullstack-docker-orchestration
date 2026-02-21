@@ -1,0 +1,36 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nestjs-container
+    ports:
+      - '3001:3000'
+    restart: always
+
+  postgres: # <--- Теперь на одном уровне с server
+    image: postgres:alpine
+    container_name: postgres-container1
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: mydb
+    ports:
+      - '5432:5432'
+    restart: always
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  redis: # <--- Теперь на одном уровне с server
+    image: redis:alpine
+    container_name: redis-container1
+    ports:
+      - '6379:6379'
+    restart: always
+    volumes:
+      - redis-data:/data
+
+
+volumes:
+    postgres-data:
+    redis-data: 
